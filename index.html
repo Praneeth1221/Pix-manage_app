@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixhub Business Manager</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logoCircle"><img src="logo.png" alt="Pixhub logo" onerror="this.style.display='none'"></div>
+      <h1>Pixhub</h1>
+      <p>Marketing. Systems. Growth.</p>
+    </div>
+    <button class="navBtn active" data-page="welcome">Welcome</button>
+    <button class="navBtn" data-page="quotation">Quotation</button>
+    <button class="navBtn" data-page="invoice">Invoice</button>
+    <button class="navBtn" data-page="agreement">Agreement</button>
+    <button class="navBtn" data-page="projects">Ongoing Projects</button>
+    <button class="navBtn" data-page="oldQuotations">Old Quotations</button>
+    <button class="navBtn" data-page="pendingPayments">Pending Payments</button>
+    <button class="navBtn" data-page="renewals">Yearly Renewals</button>
+  </aside>
+
+  <main class="main">
+    <section id="welcome" class="page active">
+      <div class="heroCard">
+        <h2>Welcome to Pixhub Business Manager</h2>
+        <p>Create quotations, invoices, agreements, track projects, pending payments and yearly renewals in one place.
+        </p>
+        <div class="quickGrid">
+          <div><strong id="dashQuotes">0</strong><span>Total Quotations</span></div>
+          <div><strong id="dashPending">0</strong><span>Pending Payments</span></div>
+          <div><strong id="dashProjects">0</strong><span>Ongoing Projects</span></div>
+          <div><strong id="dashRenewals">0</strong><span>Renewals</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quotation" class="page">
+      <div class="workspace">
+        <form id="quotationForm" class="editor card">
+          <h2>Quotation Details</h2>
+          <label>Client Name <input id="qClient" required></label>
+          <label>Creator
+            <select id="qCreator" required>
+              <option value="" disabled selected hidden>Select</option>
+              <option value="Akash">Akash</option>
+              <option value="Devin">Devin</option>
+              <option value="Praneeth">Praneeth</option>
+              <option value="Tharushka">Tharushka</option>
+              <option value="Supun">Supun</option>
+            </select>
+          </label>
+          <label>Quotation Number <input id="qNumber" readonly></label>
+          <label>Date <input id="qDate" type="date"></label>
+          <label>Quotation Title <input id="qTitle" value="Quotation - Basic Website Package"></label>
+          <label>Package Name <input id="qPackage" value="Basic Package"></label>
+          <label>Service <input id="qService"
+              value="Static Website Development with Dynamic Package Price Update"></label>
+          <label>Package Price <input id="qPrice" type="number" value="35000"></label>
+          <label>Yearly Renewal <input id="qRenewal" type="number" value="10000"></label>
+          <label>Valid Days <input id="qValid" type="number" value="30"></label>
+          <label>Package Includes <textarea id="qIncludes" rows="7">Static website design and development
+Dynamic package price updates via Google Sheet without images
+Mobile responsive layout
+WhatsApp button integration
+Basic SEO</textarea></label>
+          <div class="rowButtons">
+            <button type="button" onclick="saveQuotation()">Save Quotation</button>
+            <button type="button" onclick="downloadPdf('quotationPreview','quotation')">Download PDF</button>
+          </div>
+        </form>
+        <div class="previewWrap">
+          <div id="quotationPreview" class="a4 document"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="invoice" class="page">
+      <div class="workspace">
+        <form id="invoiceForm" class="editor card">
+          <h2>Invoice Details</h2>
+          <label>Load Quotation Number <input id="iQuoteSearch" placeholder="PIX-QT-1100"></label>
+          <button type="button" onclick="loadInvoiceFromQuotation()">Load From Quotation</button>
+          <label>Invoice Number <input id="iNumber" readonly></label>
+          <label>Date <input id="iDate" type="date"></label>
+          <label>Client Name <input id="iClient"></label>
+          <label>Service <input id="iService"></label>
+          <label>Total Amount <input id="iTotal" type="number"></label>
+          <label>Advance Paid <input id="iAdvance" type="number" value="0"></label>
+          <label>Balance Paid <input id="iBalancePaid" type="number" value="0"></label>
+          <div class="rowButtons">
+            <button type="button" onclick="saveInvoice()">Save Invoice</button>
+            <button type="button" onclick="downloadPdf('invoicePreview','invoice')">Download PDF</button>
+          </div>
+        </form>
+        <div class="previewWrap">
+          <div id="invoicePreview" class="a4 document"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="agreement" class="page">
+      <div class="workspace">
+        <form id="agreementForm" class="editor card">
+          <h2>Agreement Details</h2>
+          <label>Quotation Number <input id="aQuoteSearch" placeholder="PIX-QT-1100"></label>
+          <button type="button" onclick="loadAgreementFromQuotation()">Auto Fill Agreement</button>
+          <label>Agreement Date <input id="aDate" type="date"></label>
+          <label>Client Name <input id="aClient"></label>
+          <label>Company Name <input id="aCompany"></label>
+          <label>Address <input id="aAddress"></label>
+          <label>Contact No <input id="aContact"></label>
+          <label>Service Name <input id="aService"></label>
+          <label>Total Project Value <input id="aTotal" type="number"></label>
+          <label>Advance Payment <input id="aAdvance" type="number"></label>
+          <label>Balance Payment <input id="aBalance" type="number"></label>
+          <div class="rowButtons">
+            <button type="button" onclick="saveAgreement()">Save Agreement</button>
+            <button type="button" onclick="downloadPdf('agreementPreview','agreement')">Download PDF</button>
+          </div>
+        </form>
+        <div class="previewWrap">
+          <div id="agreementPreview" class="a4 document"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="page card">
+      <h2>Ongoing Project Data</h2>
+      <div class="inlineSearch"><input id="projectQuoteNo" placeholder="Enter quotation number"><button
+          onclick="addProjectFromQuotation()">Add Project</button></div>
+      <div id="projectsTable" class="tableBox"></div>
+    </section>
+
+    <section id="oldQuotations" class="page card">
+      <h2>All Old Quotations</h2>
+      <div id="oldQuotationTable" class="tableBox"></div>
+    </section>
+    <section id="pendingPayments" class="page card">
+      <h2>Pending Payments</h2>
+      <div id="pendingTable" class="tableBox"></div>
+    </section>
+    <section id="renewals" class="page card">
+      <h2>Yearly Renewal Quotations</h2>
+      <p>Renewal date is calculated from agreement date + 1 year.</p>
+      <div id="renewalTable" class="tableBox"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+
+</html>
