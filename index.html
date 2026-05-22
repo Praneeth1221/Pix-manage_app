@@ -25,6 +25,7 @@
     <button class="navBtn" data-page="oldQuotations">Old Quotations</button>
     <button class="navBtn" data-page="pendingPayments">Pending Payments</button>
     <button class="navBtn" data-page="renewals">Yearly Renewals</button>
+    <button class="navBtn" data-page="settings">Settings</button>
   </aside>
 
   <main class="main">
@@ -46,6 +47,16 @@
       <div class="workspace">
         <form id="quotationForm" class="editor card">
           <h2>Quotation Details</h2>
+          
+          <div class="ai-box">
+            <h3>✨ Gemini AI Autofill</h3>
+            <div style="font-size: 11px; color: #0369a1; margin-bottom: 8px; line-height: 1.4;">
+              <strong>Example format:</strong> John from Acme Corp needs web dev for 50,000 LKR, 10,000 LKR renewal and social media retainer for 3 months at 30,000 LKR/month. Usd rate 300. Akash is creator.
+            </div>
+            <textarea id="qAiInput" placeholder="Describe requirements raw text..." rows="3"></textarea>
+            <button type="button" class="ai-btn" onclick="parseWithGemini()">⚡ Auto Fill Form</button>
+          </div>
+
           <label>Client Name <input id="qClient" required></label>
           <label>Creator
             <select id="qCreator" required>
@@ -63,8 +74,36 @@
           <label>Package Name <input id="qPackage" value="Basic Package"></label>
           <label>Service <input id="qService"
               value="Static Website Development with Dynamic Package Price Update"></label>
-          <label>Package Price <input id="qPrice" type="number" value="35000"></label>
-          <label>Yearly Renewal <input id="qRenewal" type="number" value="10000"></label>
+          
+          <label>Service Type
+            <select id="qServiceType" onchange="toggleServiceTypeFields()">
+              <option value="web_dev" selected>Website Development</option>
+              <option value="social_media">Social Media Handling</option>
+              <option value="both">Both (Web Dev & Social Media)</option>
+            </select>
+          </label>
+
+          <div id="webDevPricingGroup">
+            <label>Package Price <input id="qPrice" type="number" value="35000"></label>
+            <label>Yearly Renewal <input id="qRenewal" type="number" value="10000"></label>
+          </div>
+
+          <div id="socialMediaPricingGroup" style="display: none;">
+            <label>Monthly Retainer Price <input id="qSocialMediaPrice" type="number" value="25000"></label>
+            <label>Contract Duration (Months) <input id="qSocialMediaDuration" type="number" value="6"></label>
+          </div>
+
+          <div class="row-flex">
+            <div style="flex: 1;">
+              <label>USD Exchange Rate (LKR)</label>
+              <input id="qUsdRate" type="number" value="300">
+            </div>
+            <div style="flex: 1; display: flex; align-items: center; gap: 8px; margin-top: 30px;">
+              <input id="qShowUsd" type="checkbox" style="width: auto; margin: 0;">
+              <span style="font-size: 12px; font-weight: 700;">Peg to USD (Add T&C note)</span>
+            </div>
+          </div>
+
           <label>Valid Days <input id="qValid" type="number" value="30"></label>
           <label>Package Includes <textarea id="qIncludes" rows="7">Static website design and development
 Dynamic package price updates via Google Sheet without images
@@ -152,8 +191,19 @@ Basic SEO</textarea></label>
       <p>Renewal date is calculated from agreement date + 1 year.</p>
       <div id="renewalTable" class="tableBox"></div>
     </section>
+    
+    <section id="settings" class="page card">
+      <h2>Shared Settings</h2>
+      <p style="color: #64748b; font-size: 13px; margin-bottom: 20px;">These configurations are stored in the shared database and will be available to all users.</p>
+      
+      <div style="max-width: 500px;">
+        <label style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px;">Gemini API Key</label>
+        <input id="dbGeminiKey" type="password" placeholder="Enter Gemini API Key..." style="width: 100%; border: 1px solid #b7c4d6; border-radius: 6px; padding: 10px; font-size: 13px; margin-bottom: 16px; outline: none;">
+        
+        <button type="button" onclick="saveSettings()" style="border: 0; border-radius: 8px; background: #0969da; color: white; padding: 11px 16px; font-weight: 700; cursor: pointer;">Save Settings</button>
+      </div>
+    </section>
   </main>
   <script src="app.js"></script>
 </body>
-
 </html>

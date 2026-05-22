@@ -1,0 +1,12 @@
+{
+  "name": "pix-manage-app",
+  "version": "1.0.0",
+  "description": "Pixhub Business Manager",
+  "main": "index.html",
+  "scripts": {
+    "dev": "live-server"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

@@ -14,6 +14,11 @@ create table if not exists public.quotations (
   balance_amount numeric default 0,
   balance_paid boolean default false,
   creator text,
+  service_type text default 'web_dev',
+  social_media_price numeric default 0,
+  social_media_duration int default 1,
+  usd_rate numeric default 300,
+  show_usd boolean default false,
   created_at timestamptz default now()
 );
 
@@ -71,5 +76,19 @@ create policy "anon all agreements" on public.agreements for all to anon using (
 create policy "anon all projects" on public.projects for all to anon using (true) with check (true);
 
 -- NOTE: If you have already created the public.quotations table in Supabase, 
--- simply run this SQL query in your Supabase SQL Editor to add the creator column:
+-- simply run these SQL queries in your Supabase SQL Editor to add the columns:
 -- ALTER TABLE public.quotations ADD COLUMN IF NOT EXISTS creator text;
+-- ALTER TABLE public.quotations ADD COLUMN IF NOT EXISTS service_type text DEFAULT 'web_dev';
+-- ALTER TABLE public.quotations ADD COLUMN IF NOT EXISTS social_media_price numeric DEFAULT 0;
+-- ALTER TABLE public.quotations ADD COLUMN IF NOT EXISTS social_media_duration int DEFAULT 1;
+-- ALTER TABLE public.quotations ADD COLUMN IF NOT EXISTS usd_rate numeric DEFAULT 300;
+-- ALTER TABLE public.quotations ADD COLUMN IF NOT EXISTS show_usd boolean DEFAULT false;
+
+create table if not exists public.settings (
+  key text primary key,
+  value text not null
+);
+
+alter table public.settings enable row level security;
+create policy "anon all settings" on public.settings for all to anon using (true) with check (true);
+
